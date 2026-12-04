@@ -89,7 +89,7 @@ defmodule AshLotus.MixProject do
             dependency: :cinder,
             requirement: "~> 0.9",
             version: "1.0.0-dev",
-            revision: "1efd02a59b8c487d9226ac7608f48a39f64e63b3",
+            revision: "177a36d2e633ff12b2899ecb8cf8d81c2cc84fbc",
             reason:
               "Strict dependency compilation passed with Cinder 1.0.0-dev; consumer and host regression gates also apply."
           ]
@@ -116,7 +116,7 @@ defmodule AshLotus.MixProject do
       {:assent, ">= 0.3.2", override: true},
       {:ash,
        github: "vintrepid/ash_lotus_core",
-       ref: "8070f2e09ee553189797e8f973f05994828419e6",
+       ref: "e320d483988949c30a7b8f9d69a7b44e30fb3c28",
        override: true},
       {:korero,
        github: "vintrepid/korero", ref: "cc7105f4586cd14648c972e8a1ed09b4e42c7e3f", override: true},
@@ -133,10 +133,10 @@ defmodule AshLotus.MixProject do
        ref: "5b4bc7e3da7acd92608efc7965f49efe3891f900",
        override: true},
       {:cinder,
-       github: "vintrepid/cinder", ref: "1efd02a59b8c487d9226ac7608f48a39f64e63b3", override: true},
+       github: "vintrepid/cinder", ref: "177a36d2e633ff12b2899ecb8cf8d81c2cc84fbc", override: true},
       {:ash_authentication,
        git: "https://github.com/vintrepid/ash_authentication.git",
-       ref: "64441e52fd46c89fcf5de10e958ad458f1026de6",
+       ref: "62a5b15a3ee4eed5ec2cf00b82dfda55afc1ecea",
        override: true},
       {:ash_postgres, ">= 2.15.2"},
       {:ash_cloak, ">= 0.5.0"},
