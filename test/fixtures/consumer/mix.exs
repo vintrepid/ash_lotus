@@ -18,7 +18,7 @@ defmodule AshLotus.Consumer.MixProject do
         # Keep this aligned with the core pin governed by AshLotus.
         {:ash,
          github: "vintrepid/ash_lotus_core",
-         ref: "e320d483988949c30a7b8f9d69a7b44e30fb3c28",
+         ref: "b3eac78d1a24b5cde2d332bfdcad7db4773fd207",
          override: true}
       ]
     ]
