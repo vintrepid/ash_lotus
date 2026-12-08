@@ -6,10 +6,13 @@ defmodule AshLotus.SecurityTest do
 
   alias AshLotus.Security
 
+  # Full inventory checks read the attributes of every BEAM on the release code path.
+  @inventory_scan_timeout :timer.minutes(2)
+
   setup do
     previous = Application.fetch_env(:solid_ash, SolidAsh.Vault)
-    Application.delete_env(:solid_ash, SolidAsh.Vault)
     on_exit(fn -> restore_env(:solid_ash, SolidAsh.Vault, previous) end)
+    Application.delete_env(:solid_ash, SolidAsh.Vault)
     :ok
   end
 
@@ -53,10 +56,12 @@ defmodule AshLotus.SecurityTest do
     assert {:error, _} = Security.load_application_metadata([], nil)
   end
 
+  @tag timeout: @inventory_scan_timeout
   test "an explicitly complete empty inventory proves only no configured vault" do
     assert :ok = Security.validate_vault_inventory(policy())
   end
 
+  @tag timeout: @inventory_scan_timeout
   test "declaring one vault cannot conceal another discovered vault" do
     Application.put_env(:solid_ash, SolidAsh.Vault, safe_config())
 
@@ -66,6 +71,7 @@ defmodule AshLotus.SecurityTest do
     end)
   end
 
+  @tag timeout: @inventory_scan_timeout
   test "an arbitrary custom vault is not trusted merely because its current config is GCM" do
     with_extra_vault(safe_config(), fn ->
       assert {:error, _} =
@@ -73,12 +79,14 @@ defmodule AshLotus.SecurityTest do
     end)
   end
 
+  @tag timeout: @inventory_scan_timeout
   test "a compiled custom vault cannot hide imperative startup configuration" do
     with_extra_vault(nil, fn ->
       assert {:error, _} = Security.validate_vault_inventory(policy())
     end)
   end
 
+  @tag timeout: 3 * @inventory_scan_timeout
   test "the native guarded SolidAsh vault permits authenticated configuration only" do
     declared = policy([{:solid_ash, SolidAsh.Vault}])
     Application.put_env(:solid_ash, SolidAsh.Vault, safe_config())
@@ -260,6 +268,12 @@ defmodule AshLotus.SecurityTest do
     module = __MODULE__.ExtraVault
     previous = Application.fetch_env(:ash_lotus, module)
 
+    on_exit(fn ->
+      restore_env(:ash_lotus, module, previous)
+      :code.delete(module)
+      :code.purge(module)
+    end)
+
     Code.compile_quoted(
       quote do
         defmodule unquote(module) do
@@ -272,13 +286,7 @@ defmodule AshLotus.SecurityTest do
       do: Application.delete_env(:ash_lotus, module),
       else: Application.put_env(:ash_lotus, module, config)
 
-    try do
-      fun.()
-    after
-      restore_env(:ash_lotus, module, previous)
-      :code.purge(module)
-      :code.delete(module)
-    end
+    fun.()
   end
 
   defp restore_env(app, module, {:ok, config}), do: Application.put_env(app, module, config)
