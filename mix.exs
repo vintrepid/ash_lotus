@@ -116,7 +116,7 @@ defmodule AshLotus.MixProject do
       {:assent, ">= 0.3.2", override: true},
       {:ash,
        github: "vintrepid/ash_lotus_core",
-       ref: "6c456eb82ecb45987161b64bbe0017118810e4cc",
+       ref: "b090f7f3f169a73c1b92106ef0416787cb81fa15",
        override: true},
       {:korero,
        github: "vintrepid/korero", ref: "cc7105f4586cd14648c972e8a1ed09b4e42c7e3f", override: true},
