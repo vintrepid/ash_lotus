@@ -89,7 +89,7 @@ defmodule AshLotus.MixProject do
             dependency: :cinder,
             requirement: "~> 0.9",
             version: "1.0.0-dev",
-            revision: "f663bbd78d64d7f04d91df069807ee23c4c4b961",
+            revision: "741742d95025844be84e7c5e5cc9e730bf91c39e",
             reason:
               "Strict dependency compilation passed with Cinder 1.0.0-dev; consumer and host regression gates also apply."
           ]
@@ -133,7 +133,7 @@ defmodule AshLotus.MixProject do
        ref: "5b4bc7e3da7acd92608efc7965f49efe3891f900",
        override: true},
       {:cinder,
-       github: "vintrepid/cinder", ref: "f663bbd78d64d7f04d91df069807ee23c4c4b961", override: true},
+       github: "vintrepid/cinder", ref: "741742d95025844be84e7c5e5cc9e730bf91c39e", override: true},
       {:ash_authentication,
        git: "https://github.com/vintrepid/ash_authentication.git",
        ref: "40c2c0ff06cafda5d5a2f1f32d1e64b1b444eea5",
