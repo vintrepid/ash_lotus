@@ -85,11 +85,11 @@ defmodule AshLotus.MixProject do
         compatibility_overrides: [
           [
             consumer: :ash_admin,
-            consumer_version: "1.5.0",
+            consumer_version: "1.5.2",
             dependency: :cinder,
             requirement: "~> 0.9",
             version: "1.0.0-dev",
-            revision: "741742d95025844be84e7c5e5cc9e730bf91c39e",
+            revision: "5bd43a54f0d65e7655b6ceb45197114ef37285b2",
             reason:
               "Strict dependency compilation passed with Cinder 1.0.0-dev; consumer and host regression gates also apply."
           ]
@@ -116,7 +116,7 @@ defmodule AshLotus.MixProject do
       {:assent, ">= 0.3.2", override: true},
       {:ash,
        github: "vintrepid/ash_lotus_core",
-       ref: "266e2083696e49e50fc702b21b120a1605b8e11d",
+       ref: "d274d733e573147ce5d01ea9fcd15834147b2520",
        override: true},
       {:korero,
        github: "vintrepid/korero", ref: "cc7105f4586cd14648c972e8a1ed09b4e42c7e3f", override: true},
@@ -126,17 +126,17 @@ defmodule AshLotus.MixProject do
        override: true},
       {:solid_ash,
        github: "vintrepid/solid_ash",
-       ref: "083bbb6a549cc167e404eff35bbb7e1f4e1fef2e",
+       ref: "70d970d3ed7b454c47a2ec0517e3941309f0f011",
        override: true},
       {:tag_ash,
        github: "vintrepid/tag_ash",
        ref: "5b4bc7e3da7acd92608efc7965f49efe3891f900",
        override: true},
       {:cinder,
-       github: "vintrepid/cinder", ref: "741742d95025844be84e7c5e5cc9e730bf91c39e", override: true},
+       github: "vintrepid/cinder", ref: "5bd43a54f0d65e7655b6ceb45197114ef37285b2", override: true},
       {:ash_authentication,
        git: "https://github.com/vintrepid/ash_authentication.git",
-       ref: "40c2c0ff06cafda5d5a2f1f32d1e64b1b444eea5",
+       ref: "c5b73b6997c2011446cb58d5a6c7ea6a6da310ae",
        override: true},
       {:ash_postgres, ">= 2.15.2"},
       {:ash_cloak, ">= 0.5.0"},
