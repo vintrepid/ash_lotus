@@ -130,7 +130,7 @@ defmodule AshLotus.MixProject do
        override: true},
       {:tag_ash,
        github: "vintrepid/tag_ash",
-       ref: "5d23482d12379749743ff39748cd763bcdfcab1c",
+       ref: "f66cc76439239e0365cf6b8ffae2675bff14f9f3",
        override: true},
       {:cinder,
        github: "vintrepid/cinder", ref: "9a7c54aeafac410e8b603f9ade3615ea52256870", override: true},
