@@ -7,29 +7,57 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: library-ci
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
         with:
           otp-version: "28"
           elixir-version: "1.20"
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: |
-            deps
-            _build
-            test/fixtures/consumer/deps
-            test/fixtures/consumer/_build
-          key: ${{ runner.os }}-mix-${{ hashFiles('**/mix.lock') }}
-      - run: mix deps.get
+      - name: Fetch pinned dependencies
+        env:
+          ASH_RI_READ_KEY: ${{ secrets.ASH_RI_READ_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$ssh_dir/known_hosts"
+          touch "$ssh_dir/config"
+          : "${ASH_RI_READ_KEY:?Missing read-only ash_ri CI key}"
+          printf '%s\n' "$ASH_RI_READ_KEY" > "$ssh_dir/ash_ri"
+          cat >> "$ssh_dir/config" <<EOF
+          Host ash-ri-ci
+            HostName github.com
+            HostKeyAlias github.com
+            User git
+            BatchMode yes
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            IdentityFile "$ssh_dir/ash_ri"
+            UserKnownHostsFile "$ssh_dir/known_hosts"
+          EOF
+          export GIT_SSH_COMMAND="ssh -F $ssh_dir/config"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="url.ssh://git@ash-ri-ci/vintrepid/ash_ri.git.insteadOf"
+          export GIT_CONFIG_VALUE_0="https://github.com/vintrepid/ash_ri.git"
+          mix deps.get
+          MIX_ENV=test mix deps.get
+          (cd test/fixtures/consumer && mix deps.get && MIX_ENV=test mix deps.get && MIX_ENV=prod mix deps.get)
       - run: mix format --check-formatted
       - run: mix compile --warnings-as-errors
       - run: mix test
