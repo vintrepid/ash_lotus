@@ -111,7 +111,7 @@ defmodule AshLotus.MixProject do
   defp deps do
     [
       {:ash_ri,
-       github: "vintrepid/ash_ri", ref: "208c50957211a7094669dc9c0347b04b23c446a1", override: true},
+       github: "vintrepid/ash_ri", ref: "d187724af550c6c55ea285d64fcff8d07901237c", override: true},
       # Match the Apple identity verification fix already used by consumers.
       {:assent, ">= 0.3.2", override: true},
       {:ash,
@@ -119,7 +119,7 @@ defmodule AshLotus.MixProject do
        ref: "695db834a8bfbdc3f3d3f42fd1674053816fa1eb",
        override: true},
       {:korero,
-       github: "vintrepid/korero", ref: "f1e8c833aff4d0da949ec98f01486ba587a26e8a", override: true},
+       github: "vintrepid/korero", ref: "ac90f2a81f542327e5a0ffbca356f5ad321709f2", override: true},
       {:journal_ash,
        github: "vintrepid/journal_ash",
        ref: "decd9377840920309388fd1e5a2c0f9d9ae9d107",
@@ -130,7 +130,7 @@ defmodule AshLotus.MixProject do
        override: true},
       {:tag_ash,
        github: "vintrepid/tag_ash",
-       ref: "cbb7d5b27695ce74226efd14ff7f8dafdafd4205",
+       ref: "ef2d126acc281504b0dec89bcd8d9b4cb1e99128",
        override: true},
       {:cinder,
        github: "vintrepid/cinder", ref: "dca642dacd26e137de41ee661cba3948fda8f7b2", override: true},
